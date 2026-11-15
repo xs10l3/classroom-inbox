@@ -130,6 +130,7 @@ async function toggle(a: Affair) {
           ]"
           :key="tab.value"
           :class="{ active: filter === tab.value }"
+          :aria-pressed="filter === tab.value"
           @click="filter = tab.value"
         >
           {{ tab.label }}

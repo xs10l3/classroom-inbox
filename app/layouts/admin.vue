@@ -15,6 +15,7 @@ import {
   CalendarDays,
   ClipboardCheck,
   DatabaseBackup,
+  Sparkles,
 } from 'lucide-vue-next'
 import { apiError } from '~/utils/format'
 const route = useRoute()
@@ -70,7 +71,7 @@ async function logout() {
 <template>
   <div class="app-shell">
     <div v-if="mobileOpen" class="sidebar-scrim" @click="mobileOpen = false" />
-    <aside class="sidebar" :class="{ open: mobileOpen }">
+    <aside id="workspace-navigation" class="sidebar" :class="{ open: mobileOpen }">
       <div class="sidebar-brand">
         <AppLogo /><button
           class="icon-button mobile-only"
@@ -112,7 +113,7 @@ async function logout() {
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-tip">
-          <div class="tip-spark">✳</div>
+          <Sparkles class="tip-spark" :size="28" :stroke-width="1.5" />
           <strong>把琐事交给课代表。</strong>
           <p>从第一份提交，到最后一份归档，<br />每一份认真，都值得被收好。</p>
         </div>
@@ -134,7 +135,13 @@ async function logout() {
     <div class="main-shell">
       <header class="topbar">
         <div class="breadcrumbs">
-          <button class="icon-button mobile-only" aria-label="打开导航" @click="mobileOpen = true">
+          <button
+            class="icon-button mobile-only"
+            aria-label="打开导航"
+            aria-controls="workspace-navigation"
+            :aria-expanded="mobileOpen"
+            @click="mobileOpen = true"
+          >
             <Menu :size="22" /></button
           ><span>工作台</span><ChevronRight :size="14" /><strong>{{ current }}</strong>
         </div>

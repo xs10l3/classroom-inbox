@@ -100,10 +100,23 @@ function editDeadline() {
       <section class="content-panel affairs-panel">
         <div class="section-heading">
           <div class="filter-tabs">
-            <button :class="{ active: filter === 'all' }" @click="filter = 'all'">全部同学</button
-            ><button :class="{ active: filter === 'submitted' }" @click="filter = 'submitted'">
+            <button
+              :class="{ active: filter === 'all' }"
+              :aria-pressed="filter === 'all'"
+              @click="filter = 'all'"
+            >
+              全部同学</button
+            ><button
+              :class="{ active: filter === 'submitted' }"
+              :aria-pressed="filter === 'submitted'"
+              @click="filter = 'submitted'"
+            >
               已填写 {{ affair.responseCount }}</button
-            ><button :class="{ active: filter === 'missing' }" @click="filter = 'missing'">
+            ><button
+              :class="{ active: filter === 'missing' }"
+              :aria-pressed="filter === 'missing'"
+              @click="filter = 'missing'"
+            >
               未填写 {{ affair.totalStudents - affair.responseCount }}
             </button>
           </div>

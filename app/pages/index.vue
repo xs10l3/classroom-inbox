@@ -12,6 +12,7 @@ import {
   ArrowRight,
   CheckCheck,
   ListTodo,
+  Sparkles,
 } from 'lucide-vue-next'
 import { formatDate } from '~/utils/format'
 import type { ClassBoardItem } from '../../shared/types'
@@ -98,8 +99,11 @@ onBeforeUnmount(() => {
           <p>要填写的表格，要提交的文件，<br class="mobile-only" />都在这里。</p>
         </div>
         <span class="board-intro-icon" aria-hidden="true"
-          ><ListTodo :size="58" :stroke-width="1.1" /><span>✳</span></span
-        >
+          ><ListTodo :size="58" :stroke-width="1.1" /><Sparkles
+            class="board-intro-spark"
+            :size="27"
+          />
+        </span>
       </section>
       <NuxtLink to="/leave" class="board-leave-entry"
         ><span
@@ -141,10 +145,23 @@ onBeforeUnmount(() => {
       </section>
       <div class="board-toolbar">
         <div class="filter-tabs">
-          <button :class="{ active: filter === 'all' }" @click="filter = 'all'">
+          <button
+            :class="{ active: filter === 'all' }"
+            :aria-pressed="filter === 'all'"
+            @click="filter = 'all'"
+          >
             全部待办 <span>{{ items.length }}</span></button
-          ><button :class="{ active: filter === 'form' }" @click="filter = 'form'">填写表格</button
-          ><button :class="{ active: filter === 'files' }" @click="filter = 'files'">
+          ><button
+            :class="{ active: filter === 'form' }"
+            :aria-pressed="filter === 'form'"
+            @click="filter = 'form'"
+          >
+            填写表格</button
+          ><button
+            :class="{ active: filter === 'files' }"
+            :aria-pressed="filter === 'files'"
+            @click="filter = 'files'"
+          >
             提交文件
           </button>
         </div>

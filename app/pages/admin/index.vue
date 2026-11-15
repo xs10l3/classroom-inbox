@@ -112,8 +112,8 @@ function status(t: Task) {
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="art-orbit" />
-      <div class="floating-star star-one">✳</div>
-      <div class="floating-star star-two">✦</div>
+      <Sparkles class="floating-star star-one" :size="28" :stroke-width="1.4" />
+      <Sparkles class="floating-star star-two" :size="17" :stroke-width="1.4" />
       <div class="art-paper paper-back" />
       <div class="art-paper paper-front">
         <span class="paper-mini-title">ASSIGNMENT</span><span class="paper-line long" /><span
@@ -187,6 +187,7 @@ function status(t: Task) {
             v-for="tab in tabs"
             :key="tab.id"
             :class="{ active: filter === tab.id }"
+            :aria-pressed="filter === tab.id"
             @click="filter = tab.id"
           >
             {{ tab.label }}<span>{{ counts[tab.id] }}</span>

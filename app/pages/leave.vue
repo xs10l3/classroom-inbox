@@ -219,9 +219,25 @@ async function reload() {
           <OriginalNotice :text="config.settings.originalNotice" />
         </section>
         <div class="filter-tabs leave-tabs">
-          <button :class="{ active: tab === 'records' }" @click="tab = 'records'">我的请假</button
-          ><button :class="{ active: tab === 'new' }" @click="tab = 'new'">新增请假</button
-          ><button :class="{ active: tab === 'adjust' }" @click="tab = 'adjust'">个人调整</button>
+          <button
+            :class="{ active: tab === 'records' }"
+            :aria-pressed="tab === 'records'"
+            @click="tab = 'records'"
+          >
+            我的请假</button
+          ><button
+            :class="{ active: tab === 'new' }"
+            :aria-pressed="tab === 'new'"
+            @click="tab = 'new'"
+          >
+            新增请假</button
+          ><button
+            :class="{ active: tab === 'adjust' }"
+            :aria-pressed="tab === 'adjust'"
+            @click="tab = 'adjust'"
+          >
+            个人调整
+          </button>
         </div>
         <section v-if="tab === 'records'" class="content-panel leave-panel">
           <h2>我的请假记录</h2>

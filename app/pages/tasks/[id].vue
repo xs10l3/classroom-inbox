@@ -155,11 +155,23 @@ function editDue() {
     <section class="content-panel">
       <div class="panel-toolbar">
         <div class="filter-tabs">
-          <button :class="{ active: filter === 'all' }" @click="filter = 'all'">
+          <button
+            :class="{ active: filter === 'all' }"
+            :aria-pressed="filter === 'all'"
+            @click="filter = 'all'"
+          >
             全部同学<span>{{ data.students.length }}</span></button
-          ><button :class="{ active: filter === 'submitted' }" @click="filter = 'submitted'">
+          ><button
+            :class="{ active: filter === 'submitted' }"
+            :aria-pressed="filter === 'submitted'"
+            @click="filter = 'submitted'"
+          >
             已提交<span>{{ data.task.submittedCount }}</span></button
-          ><button :class="{ active: filter === 'missing' }" @click="filter = 'missing'">
+          ><button
+            :class="{ active: filter === 'missing' }"
+            :aria-pressed="filter === 'missing'"
+            @click="filter = 'missing'"
+          >
             未提交<span>{{ missing.length }}</span>
           </button>
         </div>

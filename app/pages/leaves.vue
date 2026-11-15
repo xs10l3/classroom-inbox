@@ -116,6 +116,7 @@ const shown = computed(
         ]"
         :key="value"
         :class="{ active: filter === value }"
+        :aria-pressed="filter === value"
         @click="filter = value!"
       >
         {{ label }}

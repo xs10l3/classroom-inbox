@@ -51,7 +51,7 @@ useHead({ title: '班费公示 · 课代表' })
 }
 .fund-help {
   margin: 0 0 16px;
-  color: #69755e;
+  color: var(--ui-text);
   font-size: 13px;
   line-height: 1.9;
 }
@@ -60,9 +60,10 @@ useHead({ title: '班费公示 · 课代表' })
   width: 100%;
   height: 75vh;
   min-height: 560px;
-  border: 1px solid #d9e2ec;
-  border-radius: 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
   background: #fff;
+  box-shadow: 0 7px 24px rgb(18 59 56 / 5%);
 }
 @media (max-width: 600px) {
   .fund-workspace {
