@@ -30,7 +30,7 @@ Bun + Nuxt 4 + Vue 3，华为云 OBS 存文件，Bun SQLite 存名单、作业�
 
 ## 本地启动
 
-没有域名时可使用 `compose.http.yaml`，通过公网 IP 访问。服务器 `.env` 设置 `COMPOSE_FILE=compose.http.yaml`、`APP_URL=http://服务器公网IP`、`COOKIE_SECURE=false`、`TRUST_PROXY=true`，然后运行 `docker compose up -d --build`。默认监听 80 端口，OBS 配置不变；详细步骤见 [无域名部署](DEPLOYMENT.md#没有域名使用公网-ip--http)。HTTP 连接不加密，适合先完成部署验证。
+当前 `compose.yaml` 和 `compose.http.yaml` 均只部署 Classroom Inbox，通过 `0.0.0.0:8080:3000` 直接提供 HTTP 服务，不再运行 Caddy。公网访问 `http://113.44.1.240:8080`；Compose 已设置对应的 `APP_URL`、`COOKIE_SECURE=false` 和 `TRUST_PROXY=false`，复用原业务数据卷，OBS 配置不变。`build: .` 使用本应用目录中的 Dockerfile，不是独立代理项目的目录。已有服务器首次迁移请先按 [直接 HTTP 部署说明](docs/DIRECT_HTTP_DEPLOYMENT.md) 备份和切换。
 
 建议使用 Bun 1.4.4 或更新版本。Bun 1.3.8 已完成构建验证，但运行当前 Nuxt CLI 时会提示其兼容的 Node 版本偏旧。
 

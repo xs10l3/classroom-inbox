@@ -1,5 +1,7 @@
 # 完整云端部署流程
 
+> **当前部署方式已调整：**`compose.yaml` 与 `compose.http.yaml` 均只启动 app，通过 HTTP 8080 直接对外提供服务。当前操作以 [直接 HTTP 部署说明](docs/DIRECT_HTTP_DEPLOYMENT.md) 为准。下文的同项目 Caddy、HTTP 80 和域名 HTTPS 步骤是旧架构参考，不要用于本次迁移。独立 Caddy 由 `edge-proxy-infra` 项目管理。
+
 本文以 **Ubuntu 24.04 LTS 云服务器 + Docker Compose + Caddy HTTPS + 华为云 OBS** 为例。应用运行一个实例：OBS 保存上传的文件，Docker 持久卷中的 SQLite 保存名单、作业、事务、原始通知、表单答案和提交索引。
 
 项目的 Dockerfile、Compose 和文档使用通用镜像名。**专属镜像加速地址只填写在服务器的 `/etc/docker/daemon.json` 中**，不写入源码、`.env.example` 或部署包。
